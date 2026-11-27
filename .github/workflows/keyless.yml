@@ -4,13 +4,15 @@ jobs:
   smoke:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: docker compose up --build -d
-      - name: Verify the mapped app, keyless speech and tutor
+      - uses: actions/checkout@v5
+      - run: docker compose up --build --wait
+      - name: Verify main screen on mapped port
+        run: curl -fsS http://localhost:3000/ | grep 'Fraction practice'
+      - name: Verify keyless Telugu speech
         run: |
-          curl -fsS --retry 15 --retry-connrefused http://localhost:3000/ | grep 'Fraction practice'
           curl -fsS -H 'Content-Type: application/json' -d '{"text":"భిన్నాలు సాధన చేద్దాం"}' http://localhost:3000/api/tts -o /tmp/speech.wav
           python -c "from pathlib import Path; audio=Path('/tmp/speech.wav').read_bytes(); assert audio[:4]==b'RIFF' and len(audio)>1000"
-          docker compose exec -T tutor python -c "from backend.tutor import analyze; assert analyze(1,'main','One third because three is bigger than two')['tag']=='BIGGER_DENOMINATOR'"
+      - name: Verify keyless tutor
+        run: docker compose exec -T tutor python -c "from backend.tutor import analyze; assert analyze(1,'main','One third because three is bigger than two')['tag']=='BIGGER_DENOMINATOR'"
       - if: always()
         run: docker compose logs
