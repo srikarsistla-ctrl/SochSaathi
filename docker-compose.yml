@@ -1,0 +1,16 @@
+services:
+  tutor:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.6-flash}
+      SARVAM_TTS_MODEL: ${SARVAM_TTS_MODEL:-bulbul:v3}
+      SARVAM_SPEAKER: ${SARVAM_SPEAKER:-priya}
+      TEACHER_PIN: ${TEACHER_PIN:-1234}
+    volumes:
+      - sessions:/app/data
+volumes:
+  sessions:
