@@ -60,7 +60,7 @@ async function say(te,en,done,slow=false) {
     if(token!==generation)return;
     const voice=window.speechSynthesis?.getVoices().find(v=>v.lang.startsWith('te'));
     if(!voice){finish();return;}
-    const line=new SpeechSynthesisUtterance(te);line.voice=voice;line.rate=slow?.75:.95;
+    const line=new SpeechSynthesisUtterance(te);line.voice=voice;line.rate=slow ? 0.75 : 0.95;
     line.onend=finish;line.onerror=finish;window.speechSynthesis.speak(line);
   }
 }
@@ -182,7 +182,7 @@ function confirmAnswer(yes){
 async function saveRow(){
   if(busy||!['confirm','praise','save'].includes(phase))return;
   busy=true;stop();phase='save';$('actions').replaceChildren();
-    session.rows[index]=row;
+  session.rows[index]=row;
   try{
     await post('sessions',session);
     index++;misses=0;$('live').textContent='';
@@ -207,7 +207,7 @@ $('unlock').onsubmit=async e=>{
       const title=document.createElement('h3');title.textContent='Practice · '+s.created+' UTC';$('records').append(title);
       s.rows.forEach(r=>{
         const article=document.createElement('article');
-        ['Q'+r.question_id+' · '+r.tag,r.explanation,r.english,'Follow-up: '+(r.followup||'Skipped'),'Check: '+(r.passed===null?'Skipped':(r.passed?'Passed':'Needs practice')+' · '+r.check)].forEach(t=>{
+        ['Q'+r.question_id+' · '+r.tag,r.explanation,'English interpretation: '+r.english,'Follow-up: '+(r.followup||'Skipped'),'Check: '+(r.passed===null?'Skipped':(r.passed?'Passed':'Needs practice')+' · '+r.check)].forEach(t=>{
           const p=document.createElement('p');p.textContent=t;article.append(p);
         });$('records').append(article);
       });

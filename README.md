@@ -37,6 +37,7 @@ python -m uvicorn backend.main:app --port 3000
 ## Round 2 materials
 
 - [Pitch deck (PDF)](docs/SochSaathi-pitch.pdf)
+- [54-second captioned walkthrough (MP4, keyboard fallback)](docs/SochSaathi-demo.mp4)
 - [Demo recording script](docs/demo-script.md)
 - [Optional HTTPS deployment guide](docs/deploy.md)
 
